@@ -1,0 +1,9 @@
+{
+ "fps": 30,
+ "hits": {"reach": 25, "turn": 56},
+ "shots": [
+  {"id": 1, "a": 0, "b": 39, "set": "chair:hook", "look": "snow", "act": "camera rides with the chair; the UNLOAD HERE sign slides past; the skier reaches for the ramp, too late", "words": "You didn't get off the chairlift.", "cut": true},
+  {"id": 2, "a": 39, "b": 54, "set": "deck:operator", "look": "snow", "act": "low on the deck: the operator points; the chair crosses behind with the skier, mouth open", "words": "And now it's", "cut": true},
+  {"id": 3, "a": 54, "b": 80, "set": "bullwheel:overhead", "look": "snow", "act": "overhead, turning with the bull wheel; the boots swing open on 'turning'", "words": "turning around.", "cut": true}
+ ]
+}

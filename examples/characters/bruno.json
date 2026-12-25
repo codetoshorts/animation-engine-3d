@@ -1,0 +1,44 @@
+{
+ "name": "bruno",
+ "height_m": 1.1,
+ "colors": {
+  "skin": "#c98a55",
+  "suit": "#c98a55",
+  "belly": "#f6dcae",
+  "hands": "#c98a55",
+  "shoes": "#2f62c9",
+  "sole": "#f4f6ff",
+  "nose": "#5a3320",
+  "lips": "#6d3f22",
+  "mouth": "#3a0618",
+  "tongue": "#ff6f86",
+  "teeth": "#fff8ee",
+  "iris": "#7a4a1f",
+  "pupil": "#0b0a10",
+  "brows": "#5a3320",
+  "extra": "#e8433a"
+ },
+ "backdrop": "#d9c18f",
+ "head": {
+  "size": [
+   1.12,
+   1.0,
+   0.9
+  ],
+  "cheeks": 1.4
+ },
+ "eyes": {
+  "size": 0.92,
+  "spacing": 0.3,
+  "height": 0.1
+ },
+ "nose": 1.25,
+ "body": {
+  "width": 1.3
+ },
+ "arms": 0.2,
+ "legs": 0.23,
+ "extras": [
+  "ears_round"
+ ]
+}

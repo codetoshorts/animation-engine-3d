@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "shots.json",
+  "type": "object",
+  "required": ["fps", "shots"],
+  "properties": {
+    "fps": {"type": "integer", "default": 30},
+    "hits": {"type": "object", "description": "named beats in frames of the whole short (e.g. \"reach\": 14)", "additionalProperties": {"type": "integer"}},
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "a", "b"],
+        "properties": {
+          "id": {"type": "integer"},
+          "a": {"type": "integer", "description": "first frame (whole short)"},
+          "b": {"type": "integer", "description": "end frame, not included; equals the next shot's a"},
+          "set": {"type": "string", "description": "which set / place"},
+          "light": {"type": "string"},
+          "look": {"type": "string", "description": "engine/looks.py name: morning, overcast, golden, interior, snow"},
+          "act": {"type": "string", "description": "what happens"},
+          "words": {"type": "string", "description": "narration heard during the shot"},
+          "cut": {"type": "boolean", "description": "hard cut at the end"}
+        }
+      }
+    }
+  }
+}

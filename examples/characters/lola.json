@@ -1,0 +1,45 @@
+{
+ "name": "lola",
+ "height_m": 1.2,
+ "colors": {
+  "skin": "#f2b3c6",
+  "suit": "#2f8f8a",
+  "belly": null,
+  "hands": "#f2b3c6",
+  "shoes": "#ffd04a",
+  "sole": "#ffffff",
+  "nose": "#d9718f",
+  "lips": "#a8476a",
+  "mouth": "#3a0618",
+  "tongue": "#ff6f86",
+  "teeth": "#fff8ee",
+  "iris": "#3f78d8",
+  "pupil": "#0b0a10",
+  "brows": "#8c3b58",
+  "extra": "#ff8a3d"
+ },
+ "backdrop": "#9fc9a8",
+ "head": {
+  "size": [
+   0.96,
+   0.92,
+   1.04
+  ],
+  "cheeks": 0.7
+ },
+ "eyes": {
+  "size": 1.08,
+  "spacing": 0.27,
+  "height": 0.1
+ },
+ "nose": 0.7,
+ "body": {
+  "width": 0.86
+ },
+ "arms": 0.125,
+ "legs": 0.15,
+ "extras": [
+  "ears_long",
+  "scarf"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "name": "pip",
+ "height_m": 1.0,
+ "colors": {
+  "skin": "#8f6fe8", "suit": "#8f6fe8", "belly": "#ffe59a", "hands": "#8f6fe8", "shoes": "#ff7d45", "sole": "#fff0d2",
+  "nose": "#6d49cf", "lips": "#4c3099", "mouth": "#3a0618", "tongue": "#ff6f86", "teeth": "#fff8ee",
+  "iris": "#1ea97c", "pupil": "#0b0a10", "brows": "#4c3099", "extra": "#62c84a"
+ },
+ "head": {"size": [1.06, 0.97, 0.92], "cheeks": 1.1},
+ "eyes": {"size": 1.0, "spacing": 0.285, "height": 0.085},
+ "nose": 0.8,
+ "body": {"width": 1.0},
+ "arms": 0.16,
+ "legs": 0.19,
+ "extras": ["sprout"]
+}

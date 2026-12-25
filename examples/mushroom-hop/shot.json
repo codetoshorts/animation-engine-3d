@@ -1,0 +1,16 @@
+{
+ "format": "horizontal",
+ "fps": 30,
+ "seconds": 5.0,
+ "character": "character.json",
+ "framing": {
+  "horizontal": {"lens": 1.0, "distance": 1.0},
+  "vertical": {"lens": 1.35, "distance": 1.1}
+ },
+ "beats": {
+  "jump": {"word": "jump", "add": 0.75, "est": 1.5},
+  "far": {"word": "far", "add": 0.0, "est": 2.35},
+  "land": {"word": "perfect", "add": -0.65, "est": 3.0},
+  "end": 5.0
+ }
+}

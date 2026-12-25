@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "timings.json (written by scripts/voice_post.py)",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["n", "text", "t0", "t1", "words"],
+    "properties": {
+      "n": {"type": "integer", "description": "narration line number"},
+      "text": {"type": "string"},
+      "t0": {"type": "number", "description": "seconds"},
+      "t1": {"type": "number"},
+      "words": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["word", "t0", "t1"],
+          "properties": {"word": {"type": "string"}, "t0": {"type": "number"}, "t1": {"type": "number"}}
+        }
+      }
+    }
+  }
+}
