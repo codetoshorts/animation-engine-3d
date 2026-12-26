@@ -22,6 +22,9 @@ except ImportError:  # plain python3 without numpy: run this script again with t
     for _ in range(3):
         for _v in (os.path.join(_d, ".venv", "bin", "python"), os.path.join(_d, ".venv", "Scripts", "python.exe")):
             if os.path.exists(_v) and os.path.abspath(sys.executable) != _v and os.path.isfile(sys.argv[0]):
+                if os.name == "nt":          # Windows: execv would give the terminal back before the work is done
+                    import subprocess
+                    sys.exit(subprocess.call([_v, os.path.abspath(sys.argv[0]), *sys.argv[1:]]))
                 os.execv(_v, [_v, os.path.abspath(sys.argv[0]), *sys.argv[1:]])
         _d = os.path.dirname(_d)
     raise

@@ -5,7 +5,7 @@ The words you see on screen in the video are in these prompts, exactly the same.
 
 Stay in the same chat for all the steps. Coming back later in a new chat? Open the same folder and type `/animation-engine-3d Continue my last video.`
 
-**Mac only for now.** Linux is not tested, and Windows does not work yet. Claude Code needs a paid Claude plan or API credits.
+**Tested on a Mac.** Windows is new and not tested yet: paste the same box, and Claude will use the Windows installer. Claude Code needs a paid Claude plan or API credits.
 
 ## 0 · Install (once)
 
@@ -15,13 +15,19 @@ Make an empty folder, open [Claude Code](https://claude.com/claude-code) in it, 
 Install the free animation engine from github.com/codetoshorts/animation-engine-3d: clone it into ./animation-engine-3d, run ./animation-engine-3d/install.sh, run python3 animation-engine-3d/doctor.py, fix what you can, then tell me when /animation-engine-3d is ready.
 ```
 
-Is Blender or ffmpeg missing? Both are free. Paste this:
+Is Blender missing? It is free. Paste this:
 
 ```text
-Help me install Blender and ffmpeg on this Mac, step by step. Tell me exactly what to click or paste, one step at a time, and wait for me. When both are ready, run python3 animation-engine-3d/doctor.py again and tell me if anything is missing.
+Help me install Blender on this computer, step by step. Tell me exactly what to click or paste, one step at a time, and wait for me. When it is ready, run animation-engine-3d/doctor.py again and tell me if anything is missing.
 ```
 
 If `/animation-engine-3d` doesn't appear, close Claude Code and open it again in the same folder.
+
+**See it work first (optional).** One box, no ideas needed:
+
+```text
+/animation-engine-3d Make the example that comes with the engine, silent, in the cheap version, and open the video when it's done.
+```
 
 ## 1 · Story
 

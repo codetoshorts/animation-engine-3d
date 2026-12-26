@@ -16,8 +16,11 @@ import sys
 try:
     import numpy as np
 except ImportError:
-    _v = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".venv", "bin", "python")
+    _v = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".venv", *(("Scripts", "python.exe") if os.name == "nt" else ("bin", "python")))
     if os.path.exists(_v) and ".venv" not in sys.prefix:
+        if os.name == "nt":          # Windows: execv would give the terminal back before the work is done
+            import subprocess
+            sys.exit(subprocess.call([_v, os.path.abspath(__file__), *sys.argv[1:]]))
         os.execv(_v, [_v, os.path.abspath(__file__), *sys.argv[1:]])
     sys.exit("numpy is missing: run install.sh")
 

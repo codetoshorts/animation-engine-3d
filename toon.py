@@ -28,6 +28,9 @@ try:
 except ImportError:                                 # system python without numpy: use the one install.sh made
     for p in (os.path.join(ROOT, ".venv", "bin", "python"), os.path.join(ROOT, ".venv", "Scripts", "python.exe")):
         if os.path.exists(p) and os.path.abspath(sys.prefix) != os.path.join(ROOT, ".venv"):
+            if os.name == "nt":          # Windows: execv would give the terminal back before the work is done
+                import subprocess
+                sys.exit(subprocess.call([p, os.path.abspath(__file__), *sys.argv[1:]]))
             os.execv(p, [p, os.path.abspath(__file__), *sys.argv[1:]])
     sys.exit("numpy and Pillow are missing: run install.sh")
 

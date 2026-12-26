@@ -32,7 +32,12 @@ def say(mark, what, detail=""):
 def mem_gb():
     try:
         if sys.platform == "darwin":
-            return int(sp.run(["sysctl", "-n", "hw.memsize"], capture_output=True, text=True).stdout) / 2 ** 30
+            return int(sp.run(["sysctl", "-n", "hw.memsize"], capture_output=True, text=True, encoding="utf-8", errors="replace").stdout) / 2 ** 30
+        if os.name == "nt":
+            import ctypes
+            b = (ctypes.c_ulonglong * 8)(64)                    # MEMORYSTATUSEX: length and load, then total memory
+            ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(b))
+            return b[1] / 2 ** 30
         for l in open("/proc/meminfo"):
             if l.startswith("MemTotal"):
                 return int(l.split()[1]) / 2 ** 20
@@ -53,17 +58,17 @@ def main():
     ap.add_argument("--no-render", action="store_true")
     o = ap.parse_args()
     print(f"animation-engine-3d doctor · {platform.system()} {platform.machine()}")
-    r = sp.run([paths.python(), "-c", "import sys;print(*sys.version_info[:3])"], capture_output=True, text=True)      # the one that does the work
+    r = sp.run([paths.python(), "-c", "import sys;print(*sys.version_info[:3])"], capture_output=True, text=True, encoding="utf-8", errors="replace")      # the one that does the work
     v = tuple(map(int, r.stdout.split()))
     say(OK if v >= (3, 9) else BAD, "Python", ".".join(map(str, v)) + f" ({paths.python()})")
     py = paths.python()
-    r = sp.run([py, "-c", "import numpy,PIL,scipy;print(numpy.__version__,PIL.__version__,scipy.__version__)"], capture_output=True, text=True)
+    r = sp.run([py, "-c", "import numpy,PIL,scipy;print(numpy.__version__,PIL.__version__,scipy.__version__)"], capture_output=True, text=True, encoding="utf-8", errors="replace")
     say(OK if r.returncode == 0 else BAD, "numpy / Pillow / scipy", r.stdout.strip() or "missing: run install.sh")
     r = sp.run([py, "-c", "import faster_whisper"], capture_output=True)
     say(OK if r.returncode == 0 else WARN, "faster-whisper (optional)", "" if r.returncode == 0 else "not installed (free voice timing: ./install.sh --whisper)")
     say(OK if shutil.which("git") else BAD, "git", shutil.which("git") or "not found")
     ff = paths.ffmpeg()
-    say(OK if ff else BAD, "ffmpeg", ff or "not found: it is installed apart, free: brew install ffmpeg / sudo apt install ffmpeg (see README.md), or set FFMPEG")
+    say(OK if ff else BAD, "ffmpeg", ff or "not found: run the installer again (it brings a free copy), or set FFMPEG")
     bl = paths.blender()
     gpu = None
     os.environ.setdefault("AE_WAIT_SECONDS", "60")          # a check should not make anybody wait long
@@ -108,7 +113,7 @@ def main():
         toon = os.path.join(REPO, "toon.py")
         sp.run([py, toon, "new", shot], stdout=sp.DEVNULL)
         t = time.time()
-        r = sp.run([py, toon, "stills", shot, "--at", "0.6"], capture_output=True, text=True)
+        r = sp.run([py, toon, "stills", shot, "--at", "0.6"], capture_output=True, text=True, encoding="utf-8", errors="replace")
         png = os.path.join(shot, "renders", "draft_horizontal_stills", "00018.png")
         if r.returncode == 0 and os.path.exists(png):
             say(OK, "3D test picture", f"960x540 draft: {time.time() - t:.0f} s (Blender start and set included) -> {png}")

@@ -4,6 +4,12 @@ import shutil
 import glob
 import sys
 
+if os.name == "nt":                                   # an old Windows terminal cannot print every sign
+    for _s in (sys.stdout, sys.stderr):
+        if hasattr(_s, "reconfigure"):
+            _s.reconfigure(encoding="utf-8", errors="replace")
+    os.environ.setdefault("PYTHONIOENCODING", "utf-8")
+
 ENGINE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(ENGINE)
 CACHE = os.environ.get("AE_CACHE", os.path.join(REPO, ".cache"))
@@ -37,13 +43,17 @@ def blender():
 
 
 def ffmpeg():
-    """FFMPEG env var, then PATH, then imageio-ffmpeg if installed"""
+    """FFMPEG env var, then PATH, then the private copy that the installer puts in .venv (imageio-ffmpeg)"""
     c = os.environ.get("FFMPEG")
     if c and os.path.exists(c):
         return c
     w = shutil.which("ffmpeg")
     if w:
         return w
+    for v in ("lib/python*/site-packages", "Lib/site-packages"):
+        for p in sorted(glob.glob(os.path.join(REPO, ".venv", *v.split("/"), "imageio_ffmpeg", "binaries", "ffmpeg*"))):
+            if os.access(p, os.X_OK):
+                return p
     try:
         import imageio_ffmpeg
         return imageio_ffmpeg.get_ffmpeg_exe()

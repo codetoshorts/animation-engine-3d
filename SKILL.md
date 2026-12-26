@@ -49,7 +49,8 @@ because a beat that moved can leave two keys in the wrong order (it says which).
 ### 0. Start
 `python3 ENGINE/doctor.py` once per computer. Then `python3 ENGINE/toon.py new my_shot` (a copy of the example that already works) and
 replace its parts one by one. Ask two things: horizontal or vertical (`shot.json` → `"format"`)? Does he talk or is it silent?
-Blender and ffmpeg are installed apart by the user: if doctor.py misses one, show the table of README.md; do not install them unasked.
+Blender is installed apart by the user: if doctor.py misses it, show "Install Blender by hand" of README.md; do not install it unasked. ffmpeg comes
+with the installer. On Windows write `python` where this file says `python3`, and `python install.py` for `./install.sh`.
 
 **Silent** = `toon.py new my_shot --silent`: `"mouth": {"provider": null}`, beats are plain seconds, no script.txt, no timings.json, no step 5.
 The mouth only makes the faces of the poses. Moments hang on actions and sounds, never on words.

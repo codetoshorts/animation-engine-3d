@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# animation-engine-3d installer (macOS / Linux). What it does, in order:
+# animation-engine-3d installer (macOS / Linux; on Windows it hands over to install.py). What it does, in order:
 #   1. checks git, Python 3.9+, ffmpeg and Blender (says what is missing; installs no system software)
 #   2. creates .venv with numpy, pillow, scipy, requests (+ faster-whisper only if you say yes)
 #   3. downloads the Montserrat font (SIL OFL) into .cache/fonts
@@ -7,6 +7,10 @@
 #   5. copies SKILL.md to ~/.claude/skills/animation-engine-3d/ (or ./.claude/skills with --project)
 # It never asks for or stores your ElevenLabs key. Usage: ./install.sh [--project] [--whisper] [--yes]
 set -euo pipefail
+case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*)                 # Windows (Git Bash): the same steps, written in Python
+  for p in python py python3; do "$p" -c 'import sys; sys.exit(sys.version_info < (3, 9))' 2>/dev/null && exec "$p" "$(dirname "$0")/install.py" "$@"; done
+  echo "Python 3.9 or newer not found. Install it (free): winget install Python.Python.3.13  Then close and open the terminal and run this again"; exit 1 ;;
+esac
 HERE="$(cd "$(dirname "$0")" && pwd)"
 cd "$HERE"
 SCOPE=user; WHISPER=ask; MISSING=""
@@ -26,7 +30,6 @@ command -v git >/dev/null && ok "git" || warn "git not found (only needed to upd
 PY=$(command -v python3 || true)
 [ -z "$PY" ] && { bad "python3 not found: install Python 3.9+"; exit 1; }
 "$PY" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)' && ok "python3 $("$PY" -V 2>&1)" || { bad "Python 3.9+ needed (on a Mac: xcode-select --install, or python.org)"; exit 1; }
-command -v ffmpeg >/dev/null && ok "ffmpeg" || { warn "ffmpeg not found. It is installed apart (free): brew install ffmpeg (macOS) / sudo apt install ffmpeg (Linux), or set FFMPEG"; MISSING="$MISSING ffmpeg"; }
 BL="${BLENDER:-$(command -v blender || true)}"
 [ -z "$BL" ] && [ -x /Applications/Blender.app/Contents/MacOS/Blender ] && BL=/Applications/Blender.app/Contents/MacOS/Blender
 [ -n "$BL" ] && ok "Blender: $BL" || { warn "Blender not found. It is installed apart (free): https://www.blender.org/download (5.x, tested on 5.3), or set BLENDER"; MISSING="$MISSING Blender"; }
@@ -36,6 +39,9 @@ echo "== Python packages (.venv) =="
 .venv/bin/python -m pip install -q --upgrade pip || true
 .venv/bin/python -m pip install -q numpy pillow scipy requests || { bad "could not download the Python packages (see the error above). Check your internet connection and run install.sh again: nothing is lost"; exit 1; }
 ok "numpy pillow scipy requests"
+if command -v ffmpeg >/dev/null || [ -n "${FFMPEG:-}" ]; then ok "ffmpeg"
+elif .venv/bin/python -m pip install -q imageio-ffmpeg; then ok "ffmpeg (a private free copy, inside .venv)"
+else warn "ffmpeg could not be downloaded. Install it apart (free): brew install ffmpeg (macOS) / sudo apt install ffmpeg (Linux), or set FFMPEG"; MISSING="$MISSING ffmpeg"; fi
 if [ "$WHISPER" = ask ] && [ -t 0 ]; then
   read -r -p "Install faster-whisper (free, local: finds the time of each word in your own recording; downloads a speech model)? [y/N] " r; [ "${r:-n}" = y ] && WHISPER=yes
 fi
