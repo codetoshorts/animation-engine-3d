@@ -14,7 +14,7 @@ Open [Claude Code](https://claude.com/claude-code) in an empty folder and paste 
 Install the free animation engine from github.com/codetoshorts/animation-engine-3d: clone it into ./animation-engine-3d, run ./animation-engine-3d/install.sh, run python3 animation-engine-3d/doctor.py, fix what you can, then tell me when /animation-engine-3d is ready.
 ```
 
-The download can take a few minutes. All of it is free, except Claude Code: it needs a paid Claude plan or API credits.
+The video says you install Blender and ffmpeg yourself: not any more, this box does it. The download can take a few minutes. All of it is free, except Claude Code: it needs a paid Claude plan or API credits.
 
 Works on Mac (Apple chip) and Windows. If `/animation-engine-3d` doesn't appear, close Claude Code and open it again in the same folder.
 
