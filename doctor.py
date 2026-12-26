@@ -74,7 +74,7 @@ def main():
     os.environ.setdefault("AE_WAIT_SECONDS", "60")          # a check should not make anybody wait long
     log = os.path.join(paths.CACHE, "doctor_gpu.log")
     if not bl:
-        say(BAD, "Blender", "not found: it is installed apart, free, from blender.org (see README.md), or set BLENDER=/path/to/blender")
+        say(BAD, "Blender", "not found: run the installer again (it downloads it, free), or set BLENDER=/path/to/blender")
     else:
         try:
             queued(log, [bl, "-b", "--factory-startup", "--python-expr", PROBE], timeout=300)

@@ -25,16 +25,9 @@ jobs:
       - name: Python on Linux and macOS
         if: runner.os != 'Windows'
         run: python3 --version
-      - name: Blender (Windows)
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: choco install blender -y --no-progress
-      - name: Blender (macOS)
-        if: runner.os == 'macOS'
-        run: brew install --cask blender
-      - name: Blender (Linux)
+      - name: what Blender needs on a Linux without a screen
         if: runner.os == 'Linux'
-        run: sudo snap install blender --classic
+        run: sudo apt-get update -q && sudo apt-get install -yq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 libgl1 libegl1
       - name: install.sh
         run: ./install.sh --yes
       - name: doctor

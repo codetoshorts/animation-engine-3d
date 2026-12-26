@@ -16,6 +16,10 @@ CACHE = os.environ.get("AE_CACHE", os.path.join(REPO, ".cache"))
 TEX = os.path.join(CACHE, "tex")
 FONTS = os.path.join(CACHE, "fonts")
 
+# this user's own folder: the Blender that engine/get_blender.py downloads when there is none
+OWN = os.path.join(os.environ.get("LOCALAPPDATA") or os.path.expanduser("~"), "animation-engine-3d") if os.name == "nt" else \
+    os.path.expanduser("~/Library/Application Support/animation-engine-3d" if sys.platform == "darwin" else "~/.local/share/animation-engine-3d")
+
 
 def font(name="Montserrat-Black.ttf"):
     """path of a downloaded font, or None (callers fall back to PIL's default font)"""
@@ -36,6 +40,7 @@ def blender():
     cands = ["/Applications/Blender.app/Contents/MacOS/Blender"]
     cands += sorted(glob.glob("/opt/blender*/blender")) + sorted(glob.glob(os.path.expanduser("~/blender*/blender")))
     cands += sorted(glob.glob(r"C:\Program Files\Blender Foundation\Blender*\blender.exe"))
+    cands += [os.path.join(OWN, *p) for p in (("Blender.app", "Contents", "MacOS", "Blender"), ("blender", "blender.exe"), ("blender", "blender"))]
     for c in cands:
         if os.path.exists(c):
             return c

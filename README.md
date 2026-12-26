@@ -2,27 +2,20 @@
 
 **Make 3D cartoon videos by copying and pasting prompts into Claude Code.** Free skill. No coding and no 3D knowledge needed.
 
-## Start in 3 steps
+## Start in 2 steps
 
-**1. Get the two programs.** [Claude Code](https://claude.com/claude-code) (needs a paid Claude plan or API credits) and [Blender](https://www.blender.org/download/) (free).
-
-**2. Install the skill.** Open Claude Code in an empty folder and paste this:
+**1. Install.** Open [Claude Code](https://claude.com/claude-code) in an empty folder and paste this. It installs everything, Blender too:
 
 ```text
 Install the free animation engine from github.com/codetoshorts/animation-engine-3d: clone it into ./animation-engine-3d, run ./animation-engine-3d/install.sh, run python3 animation-engine-3d/doctor.py, fix what you can, then tell me when /animation-engine-3d is ready.
 ```
 
-**3. Make your video.** Open **[PROMPTS.md](PROMPTS.md)** and copy the prompts one by one. Claude does the rest.
+**2. Make your video.** Open **[PROMPTS.md](PROMPTS.md)** and copy the prompts one by one. Claude does the rest.
 
+All of it is free, except Claude Code: it needs a paid Claude plan or API credits.
 Tested on a Mac. Windows is new and not tested yet: paste the same box.
 
-**Stuck with Blender?** Paste this:
-
-```text
-Help me install Blender on this computer, step by step. Tell me exactly what to click or paste, one step at a time, and wait for me. When it is ready, run animation-engine-3d/doctor.py again and tell me if anything is missing.
-```
-
-Any other problem? Copy the message into Claude Code and ask it to fix it. Common ones are in the [guide](GUIDE.md#if-something-fails).
+Something went wrong? Copy the message into Claude Code and ask it to fix it. Common ones are in the [guide](GUIDE.md#if-something-fails).
 
 ## More information
 
@@ -31,7 +24,7 @@ Any other problem? Copy the message into Claude Code and ask it to fix it. Commo
 
 | | Price | Notes |
 |---|---|---|
-| [Blender](https://www.blender.org) 5.x and ffmpeg | free | you install Blender, see above; ffmpeg comes with the installer |
+| [Blender](https://www.blender.org) 5.x and ffmpeg | free | the installer brings them if you don't have them |
 | This engine, the example, the prompts | free | MIT |
 | Python 3.9+, git | free | on a Mac: `xcode-select --install` |
 | numpy, Pillow, scipy, requests | free | install.sh puts them in a private folder |
@@ -53,7 +46,7 @@ A graphics card (or an Apple Silicon Mac) and 16 GB of memory are recommended. T
 - **Windows:** download it from [blender.org/download](https://www.blender.org/download/), or `winget install BlenderFoundation.Blender`.
 - **Linux:** download it from blender.org, or `sudo snap install blender --classic`.
 
-Tested on Blender 5.3. ffmpeg, the other free program, comes with the installer if you don't have it.
+Tested on Blender 5.3. You only need this if the installer could not do it.
 
 If a program is installed somewhere unusual, tell the engine where:
 `export BLENDER=/path/to/blender`, `export FFMPEG=/path/to/ffmpeg`. Then check everything with `python3 animation-engine-3d/doctor.py`.

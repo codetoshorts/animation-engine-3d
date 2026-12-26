@@ -240,8 +240,8 @@ class Basics(unittest.TestCase):
                 return re.findall(r"```text\n(.*?)\n```", f.read(), re.S)
         page = boxes("PROMPTS.md")
         steps = [b for n in sorted(os.listdir(os.path.join(ROOT, "prompts"))) if n[0].isdigit() for b in boxes("prompts", n)]
-        self.assertEqual(page[2:], steps)
-        self.assertEqual(page[:2], boxes("README.md")[:2])
+        self.assertEqual(page[1:], steps)
+        self.assertEqual(page[:1], boxes("README.md")[:1])
 
     def test_only_one_gap_to_fill(self):
         hit = []

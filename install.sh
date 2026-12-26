@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # animation-engine-3d installer (macOS / Linux; on Windows it hands over to install.py). What it does, in order:
-#   1. checks git, Python 3.9+, ffmpeg and Blender (says what is missing; installs no system software)
+#   1. checks git, Python 3.9+, ffmpeg and Blender (downloads the official Blender and a free ffmpeg if they are missing; no administrator password)
 #   2. creates .venv with numpy, pillow, scipy, requests (+ faster-whisper only if you say yes)
 #   3. downloads the Montserrat font (SIL OFL) into .cache/fonts
 #   4. paints the engine's textures in code (engine/bake_textures.py) into .cache/tex
@@ -32,7 +32,9 @@ PY=$(command -v python3 || true)
 "$PY" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)' && ok "python3 $("$PY" -V 2>&1)" || { bad "Python 3.9+ needed (on a Mac: xcode-select --install, or python.org)"; exit 1; }
 BL="${BLENDER:-$(command -v blender || true)}"
 [ -z "$BL" ] && [ -x /Applications/Blender.app/Contents/MacOS/Blender ] && BL=/Applications/Blender.app/Contents/MacOS/Blender
-[ -n "$BL" ] && ok "Blender: $BL" || { warn "Blender not found. It is installed apart (free): https://www.blender.org/download (5.x, tested on 5.3), or set BLENDER"; MISSING="$MISSING Blender"; }
+if [ -n "$BL" ]; then ok "Blender: $BL"
+elif "$PY" engine/get_blender.py; then ok "Blender"
+else warn "Blender could not be downloaded (see above). Install it (free) from https://www.blender.org/download, or set BLENDER"; MISSING="$MISSING Blender"; fi
 
 echo "== Python packages (.venv) =="
 [ -d .venv ] || "$PY" -m venv .venv

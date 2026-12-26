@@ -6,21 +6,13 @@ Every prompt you see on screen in the video is here, word for word.
 
 ## 0 · Install (once)
 
-You need [Claude Code](https://claude.com/claude-code) (paid Claude plan or API credits) and [Blender](https://www.blender.org/download/) (free).
-Open Claude Code in an empty folder and paste this:
+Open [Claude Code](https://claude.com/claude-code) in an empty folder and paste this. It installs everything, Blender too:
 
 ```text
 Install the free animation engine from github.com/codetoshorts/animation-engine-3d: clone it into ./animation-engine-3d, run ./animation-engine-3d/install.sh, run python3 animation-engine-3d/doctor.py, fix what you can, then tell me when /animation-engine-3d is ready.
 ```
 
-<details>
-<summary>Need help installing Blender?</summary>
-
-```text
-Help me install Blender on this computer, step by step. Tell me exactly what to click or paste, one step at a time, and wait for me. When it is ready, run animation-engine-3d/doctor.py again and tell me if anything is missing.
-```
-
-</details>
+The download can take a few minutes. All of it is free, except Claude Code: it needs a paid Claude plan or API credits.
 
 Tested on a Mac. Windows is new and not tested yet: paste the same box. If `/animation-engine-3d` doesn't appear, close Claude Code and open it again in the same folder.
 

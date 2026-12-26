@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Installer for Windows (on a Mac or Linux use ./install.sh; this one works there too). Installs no system program.
+"""Installer for Windows (on a Mac or Linux use ./install.sh; this one works there too). Needs no administrator password.
 
     python install.py [--project] [--whisper]
 
-1. checks Python, git and Blender and says what is missing    2. makes .venv with numpy, pillow, scipy, requests and, if there is none, ffmpeg
+1. checks Python and git, and downloads the official Blender (free) if it is missing    2. makes .venv with numpy, pillow, scipy, requests and, if there is none, ffmpeg
 3. downloads the Montserrat font (SIL OFL)    4. paints the textures    5. copies the skill to ~/.claude/skills/animation-engine-3d
 (--project = ./.claude/skills next to this folder; --whisper = also the free word timing of your own recording, about 480 MB)"""
 import os
@@ -32,8 +32,10 @@ def main():
     say(True, "Python " + sys.version.split()[0])
     if not shutil.which("git"):
         print(" note     git not found (only needed to update the engine)")
+    if not paths.blender():
+        subprocess.run([sys.executable, os.path.join(HERE, "engine", "get_blender.py")])
     bl = paths.blender()
-    say(bl, f"Blender: {bl}" if bl else "Blender (free): " + ("winget install BlenderFoundation.Blender  or " if os.name == "nt" else "") + "https://www.blender.org/download/")
+    say(bl, f"Blender: {bl}" if bl else "Blender (free): https://www.blender.org/download/")
     if not bl:
         missing.append("Blender")
 
