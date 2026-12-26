@@ -1,0 +1,58 @@
+name: works on Windows, macOS and Linux
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+        working-directory: my videos/animation-engine-3d
+    env:
+      AE_WAIT_SECONDS: "60"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: my videos/animation-engine-3d
+      - name: Python on Linux and macOS
+        if: runner.os != 'Windows'
+        run: python3 --version
+      - name: Blender (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: choco install blender -y --no-progress
+      - name: Blender (macOS)
+        if: runner.os == 'macOS'
+        run: brew install --cask blender
+      - name: Blender (Linux)
+        if: runner.os == 'Linux'
+        run: sudo snap install blender --classic
+      - name: install.sh
+        run: ./install.sh --yes
+      - name: doctor
+        run: PY=$(command -v python || command -v python3); "$PY" doctor.py --no-render
+      - name: a whole short shot with sound
+        run: |
+          PY=$(command -v python || command -v python3)
+          cd ..
+          "$PY" animation-engine-3d/toon.py new my_shot --silent
+          "$PY" animation-engine-3d/tests/tiny_shot.py my_shot
+          "$PY" animation-engine-3d/toon.py check my_shot
+          "$PY" animation-engine-3d/scripts/mix.py my_shot
+          "$PY" animation-engine-3d/toon.py draft my_shot
+          ls -la my_shot/out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result-${{ matrix.os }}
+          path: |
+            my videos/my_shot/out
+            my videos/my_shot/review
