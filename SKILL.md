@@ -65,10 +65,11 @@ hear instead of the lines. Write what we SEE in every row, not what it means. Se
 separate from the set. `toon.py sheet` shows him around, with every face, body pose and mouth. Look at: eyes readable when small? hands
 visible against the body? is it clear which way he faces from behind?
 More than the sheet offers (helmet, cape, tail...): build it in `world.py` with `w.build` and parent it to `w.hero.head` or `w.hero.torso`.
+The sheet does not show parts built in `world.py`: make stills of him with them from the front, the side and the back, and show those too.
 
 ### 3. Movement (motion.py)
 Order: path (`m.hero`), turns, squash, poses, look. Principles that are already in the engine or that you must write:
-- anticipation (crouch before the jump, 6-12 frames) and settle after it; `arcs=` gives real parabolas, `hang` floats at the top;
+- anticipation (crouch before the jump, 8-12 frames) and settle after it; `arcs=` gives real parabolas, `hang` floats at the top;
 - squash 0.75-0.9 on a blow, 1.1-1.2 when it takes off, back to 1 within half a second; the volume is kept for you;
 - eyes first, head after, hands last: automatic. Do not give all parts a key on the same frame by hand to "fix" it;
 - hold a pose at least 8 frames or nobody reads it;
@@ -80,6 +81,9 @@ each beat, what it must never cross. `m.camera(offset=...)`
 is relative to him, so it travels with him; `orbit` goes round; `impact` shakes. Declare everything big as an obstacle (`m.sphere`,
 `m.box`, `m.capsule`, `m.ring`). A wide lens close to him (15-24 mm) feels like a drone; bank .15-.25; never more than about 14 degrees
 of turn per frame. The same offsets serve both formats; adapt with `"framing": {"vertical": {"lens": 1.35, "distance": 1.1}}`.
+
+Flying past the lens: pass him close beside the camera with his whole head in the picture (up to about half the height in vertical). If the
+story needs him to leave the picture, that FAIL, in those seconds, is the only one allowed: tell the user and add `--anyway`.
 
 ### 5. Voice (not in a silent story)
 Free: the user records a phone memo → `scripts/voice_local.py SHOT memo.m4a`. With credits: `scripts/voice.py SHOT` shows characters
@@ -98,7 +102,8 @@ render, then a second one, and multiply the time of the SECOND by the number of 
 GPU code and can take several minutes. Tell the user how long the render will take.
 
 ### 8. Render
-`toon.py final SHOT`. It works in turns (`guard.turn_seconds`), keeps finished frames, stops if the computer runs short of memory, and
+`toon.py final SHOT`. The sound is `audio/mix.wav` if it exists, otherwise the voice: run `scripts/mix.py` again after any change of times or
+voice, then `toon.py video SHOT --profile final`. It works in turns (`guard.turn_seconds`), keeps finished frames, stops if the computer runs short of memory, and
 refuses to mix two versions of the shot in one folder (`--redo` starts again and keeps the old one).
 
 ### 9. Review

@@ -10,8 +10,8 @@ import urllib.request
 from _common import API, api_key
 
 
-def remaining():
-    req = urllib.request.Request(API + "/v1/user/subscription", headers={"xi-api-key": api_key()})
+def remaining(project=None):
+    req = urllib.request.Request(API + "/v1/user/subscription", headers={"xi-api-key": api_key(project)})
     d = json.load(urllib.request.urlopen(req, timeout=30))
     return d["character_limit"] - d["character_count"], d["character_limit"], d.get("tier", "?")
 

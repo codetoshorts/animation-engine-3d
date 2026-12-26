@@ -119,8 +119,9 @@ def main():
         print(media.contact(shot, folder, shot.path("review", f"{prof}_{tag}.jpg"), a.every or max(1, shot.n // 24)))
         a.what = "video"
     if a.what == "video":
-        voice = shot.path("voice", "voice.wav")
-        print(media.video(shot, folder, shot.path("out", f"{prof}_{tag}.mp4"), a.audio or (voice if os.path.exists(voice) else None)))
+        sound = next((p for p in (shot.path("audio", "mix.wav"), shot.path("voice", "voice.wav")) if os.path.exists(p)), None)   # the mix already has the voice
+        print(media.video(shot, folder, shot.path("out", f"{prof}_{tag}.mp4"), a.audio or sound))
+        print(f"sound: {a.audio or sound or 'none (no audio/mix.wav and no voice yet)'}")
     elif a.what == "closeup":
         F = times(shot, a.at or f"0-{shot.n / shot.fps}")
         print(media.closeup(m, folder, shot.path("review", f"closeup_{tag}.jpg"), F[0], F[-1], a.every or 1))

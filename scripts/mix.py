@@ -6,6 +6,7 @@
 sound.json: {"voice_db": 0, "duck_db": -8,
              "music": {"file": "audio/music.wav", "db": -20, "from": 0},
              "effects": [{"at": "jump", "file": "audio/jump.wav", "db": -6}, {"at": "land+0.03", "file": "audio/thud.wav", "db": -3, "trim": 0.8}]}
+"from" is the moment when the music starts; a negative number skips its beginning, so that an accent can land on a hit.
 "at" is a second or a beat of shot.json, so the sounds move with the voice. Effects and music go down by duck_db while somebody speaks.
 Use recordings you have the right to use, and write in SHOT/audio/CREDITS.md where each one comes from."""
 import json
@@ -55,9 +56,12 @@ def main():
     if c.get("music"):
         m = c["music"]
         x = read(shot.path(m["file"]))
-        x = np.tile(x, -(-n // len(x)))[:n]
-        x[-int(.5 * SR):] *= np.linspace(1, 0, int(.5 * SR))
-        add(rest, x, shot.time(m.get("from", 0)), m.get("db", -20))
+        t = shot.time(m.get("from", 0))
+        skip = max(0, int(-t * SR))
+        x = np.tile(x, -(-(n + skip) // len(x)))[skip:skip + n - max(0, int(t * SR))].copy()
+        k = min(len(x), int(.5 * SR))
+        x[-k:] *= np.linspace(1, 0, k)
+        add(rest, x, max(0, t), m.get("db", -20))
     hop = SR // 100
     talk = np.zeros(n // hop + 2)
     for w in shot.words:
@@ -66,8 +70,8 @@ def main():
     duck = np.interp(np.arange(n), np.arange(len(talk)) * hop, 10 ** (np.convolve(talk, k / k.sum(), "same") * c.get("duck_db", -8) / 20))
     out = voice + rest * duck
     peak = float(np.abs(out).max())
-    if peak > .89:                                  # -1 dB of head room
-        out *= .89 / peak
+    if peak > .75:                                  # -2.5 dB: the mp4 (AAC) raises the peaks a little
+        out *= .75 / peak
     os.makedirs(shot.path("audio"), exist_ok=True)
     write(out, shot.path("audio", "mix.wav"))
     print(f"wrote {shot.path('audio', 'mix.wav')} ({n / SR:.2f} s, peak {20 * np.log10(max(float(np.abs(out).max()), 1e-6)):.1f} dB)")

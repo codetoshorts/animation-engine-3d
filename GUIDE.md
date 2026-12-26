@@ -1,39 +1,41 @@
 # Guide: a 3D animation with a character, step by step
 
-`AE` is the folder of the engine. Each step has a prompt to paste in Claude Code, in `prompts/`. All commands also work without Claude.
+You don't have to learn any command: Claude runs them for you. In each step, copy the prompt, paste it into Claude Code, and look at the result.
+All the prompts are in one page: **[PROMPTS.md](PROMPTS.md)**. This guide explains why each step is there.
 
-**1. Story.** One character, one place, one action. Decide first if he talks or not. If there is a fact, check it before writing and write only
-what it supports. Hook in the first second, a joke every four or five seconds, an ending that links back to the beginning.
-Ask for a table and stop there: changing a row is free, changing a render is not. The seven parts that work for longer pieces:
-1. weird first moment (or first line); 2. the context; 3. somebody laughs at him; 4. but / then / so: each thing causes the next one;
-5. the big image; 6. the real reason (the fact); 7. dry ending that joins the start.
-*Silent:* nobody talks, his face and body tell it, and every moment is a second of the action. Start with `toon.py new my_shot --silent`.
-*Talking:* he tells it himself; the joke is the difference between what he says and what we see.
+**0. Install.** Once. [Copy the install prompt](PROMPTS.md#0--install-once).
 
-**2. Character.** Think of the black silhouette first. `character.json` has colours, sizes and extras. `toon.py sheet` draws him from every
-side, with faces, body poses and mouths, on one picture. Stop until you like him.
+**1. Story.** ([prompt](PROMPTS.md#1--story)) One character, one place, one action. If there is a fact, check it before writing. Hook in the first
+second, a joke every 4-5 seconds, and an ending that links back to the beginning. Stop at the table: changing a row is free, changing a finished
+video is not. For longer stories, use these seven parts:
 
-**3. Movement, cheap.** Simple shapes, no detail. Write the path, the turns and the poses in `motion.py`. `toon.py check` tells you in a
-second if he leaves the picture, if the camera jumps or if it crosses something you declared. `toon.py stills --at jump,land` shows single moments.
+1. A weird first moment.
+2. The context.
+3. Somebody laughs at him.
+4. But, then, so: each thing causes the next one.
+5. The big image.
+6. The real reason (the fact).
+7. A dry ending that joins the start.
 
-**4. Camera.** Pick the hardest shot and do it first. Write the brief before the code: where it starts, what it follows, where it is on each
-beat, what it never crosses.
-Then `toon.py draft` and look at the video on a loop. Change this until it is right; everything after this step is slow.
+**2. Character.** ([prompt](PROMPTS.md#2--character)) Think of his black silhouette first: can you recognise him? Stay here until you like him.
 
-**5. Voice** (skip it if the story is silent)**.** Record yourself (`scripts/voice_local.py`) or use ElevenLabs (`scripts/voice.py`, shows the credits and waits). The beats of
-`shot.json` can be words, so the jump happens when he says "jump". `scripts/place_lines.py` gives back the silences that the action needs.
+**3. Movement.** ([prompt](PROMPTS.md#3--movement)) Plain shapes, no detail. It is fast, so this is the moment to change things.
 
-**6. Mouth and sound.** The mouth follows the words by itself. `toon.py closeup` shows the face frame by frame. Then `scripts/mix.py` puts
-your sounds on their beats and lowers them while he speaks. In a silent story lock the movement first: the sound goes on the frame.
+**4. Hardest shot and camera.** ([prompt](PROMPTS.md#4--hardest-shot-and-camera)) Do the hardest shot first: where we start, what we follow, where we need to
+be on each beat. Watch the test video several times. Everything after this step is slower.
 
-**7. Set and light.** `world.py`. Three depths, simple shapes, an edge of light round him. Make one picture in final quality first.
+**5. Voice.** ([prompt](PROMPTS.md#5--voice-skip-it-if-nobody-talks)) Skip it if nobody talks. Your own voice is free. ElevenLabs uses the credits of your plan.
 
-**8. Render.** `toon.py final`. Close it when you need the computer and run it again: it continues. It refuses to mix two versions.
+**6. Sound.** ([prompt](PROMPTS.md#6--sound-and-mouth-if-he-talks)) Every sound goes on the exact frame of its hit. If we don't see it, we don't hear it.
 
-**9. Review.** Contact sheet with one frame every half second (`toon.py draft my_shot --every 15`) and one question: where does the image stop
-following the story? Then close-up, and numbers: `toon.py light` compares the edge of the head with the face.
+**7. Place and light.** ([prompt](PROMPTS.md#7--place-and-light)) Pick any place. Finish one picture first and check how long the whole video will take.
+
+**8. Review, fix and final video.** ([prompt](PROMPTS.md#8--review-fix-and-final-video)) One frame every half second, in one sheet. Where does the picture stop moving
+on? Fix that in the cheap version (there is a prompt for it), then make the final video. You can stop it when you need the computer and continue later.
 
 ## If something fails
+
+Copy the message into Claude Code and ask it to fix it. These are the answers it will need:
 
 | You see | Do this |
 |---|---|

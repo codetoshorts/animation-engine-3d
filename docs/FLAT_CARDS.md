@@ -3,7 +3,7 @@
 
 `ENGINE` below = the folder of this engine (the one that contains `engine/` and `doctor.py`).
 Run every command from the user's project folder and call the engine by its path.
-Full guide: `docs/FLAT_GUIDE.md` in the engine folder. The 5 prompts: `prompts/flat/`.
+Full guide: `docs/FLAT_GUIDE.md` in the engine folder. The 5 prompts: `docs/flat_prompts/`.
 
 One skill does both jobs: plan the short AND write the Blender code. Do not split it into two tools.
 
@@ -23,13 +23,13 @@ One skill does both jobs: plan the short AND write the Blender code. Do not spli
 
 | Step | What you do | Produces |
 |---|---|---|
-| 1 Story | prompt `prompts/flat/1_story.md`: one verified fact, comedy told to "you", shots with one narration line each. Stop. | `STORY.md` + `script.txt` (`N \| line`) |
+| 1 Story | prompt `docs/flat_prompts/1_story.md`: one verified fact, comedy told to "you", shots with one narration line each. Stop. | `STORY.md` + `script.txt` (`N \| line`) |
 | 2 Voice | `python3 ENGINE/scripts/voice.py .` (show), user says yes, `... --yes`; then `python3 ENGINE/scripts/voice_post.py .`; list the start time of every key word | `voice/take1.mp3`, `voice/take1_align.json`, `voice/voice.wav`, `timings.json` |
 | 3 Plan | `shots.json` (schema `engine/schema/shots.schema.json`): each shot's frames a..b from the words; `python3 ENGINE/engine/shots.py .` to check | `shots.json` |
-| 4 Hardest shot | prompt `prompts/flat/3_hardest_shot.md`: brief START / FOLLOW / ON EACH WORD in `PROMPT.md` under `HARDEST SHOT`; build only that shot | `PROMPT.md`, `world.py`, `shots.py` |
+| 4 Hardest shot | prompt `docs/flat_prompts/3_hardest_shot.md`: brief START / FOLLOW / ON EACH WORD in `PROMPT.md` under `HARDEST SHOT`; build only that shot | `PROMPT.md`, `world.py`, `shots.py` |
 | 5 Test | `python3 ENGINE/engine/render.py . --preview --shots K` | `renders/preview/frames/uK/` |
-| 6 Review | `python3 ENGINE/engine/review.py sheet renders/preview/frames review/contact.jpg --every 10`; prompt `prompts/flat/4_review_1fps.md` | `review/contact.jpg` |
-| 7 Measure | prompt `prompts/flat/5_measure.md`; `python3 ENGINE/engine/measure.py ...` before and after | numbers in `PROMPT.md` |
+| 6 Review | `python3 ENGINE/engine/review.py sheet renders/preview/frames review/contact.jpg --every 10`; prompt `docs/flat_prompts/4_review_1fps.md` | `review/contact.jpg` |
+| 7 Measure | prompt `docs/flat_prompts/5_measure.md`; `python3 ENGINE/engine/measure.py ...` before and after | numbers in `PROMPT.md` |
 | 8 All shots | the rest of the shots, previews, review again | |
 | 9 Final | `python3 ENGINE/engine/render.py .` (resumable; `status`, `accept K`, `--redo`) | `renders/final/frames/`, `out/short.mp4` |
 

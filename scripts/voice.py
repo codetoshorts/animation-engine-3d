@@ -58,7 +58,7 @@ def main():
         sys.exit(f"max {o.max_takes} takes (raise --max-takes if you really want more)")
     text = " ".join(t for _, t in narration(proj))
     sent = (cfg["tag"].strip() + " " if cfg["tag"] else "") + text
-    left, limit, tier = credits.remaining()
+    left, limit, tier = credits.remaining(proj)
     print(f"text: {len(sent)} characters (about {len(sent)} credits on character-billed plans)")
     print(f"credits: {left} left of {limit} (plan {tier}); after this take: {left - len(sent)}")
     print(f"voice {cfg['voice_id']} · model {cfg['model_id']} · speed {cfg['settings']['speed']} · tag {cfg['tag'] or '-'}")

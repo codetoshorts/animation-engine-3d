@@ -227,11 +227,21 @@ class Basics(unittest.TestCase):
         def t(n):
             with open(os.path.join(ROOT, "prompts", n), encoding="utf-8") as f:
                 return re.sub(r"\s+", " ", f.read()).lower()
-        for n, W in {"1_story.md": ("hook in the first second", "every four or five seconds", "links back to the beginning", "before writing, check the fact", "nobody talks"),
-                     "4_camera.md": ("pick the hardest shot", "start:", "follow:", "on each beat"),
-                     "8_review_measure.md": ("every half second", "where does the image stop following the story")}.items():
+        for n, W in {"1_story.md": ("write a short 3d animation", "hook in the first second.", "a joke every 4-5 seconds.", "the end links to the start.", "only claim what's a fact.", "nobody talks."),
+                     "4_camera.md": ("pick the hardest shot of the story. write its camera brief before the code: start, follow, on each beat.",),
+                     "8_review_measure.md": ("one frame every half second, in one sheet.", "where does the picture stop moving on?")}.items():
             for w in W:
                 self.assertIn(w, t(n), n)
+
+    def test_one_page_has_every_prompt(self):
+        """PROMPTS.md and prompts/ must say exactly the same"""
+        def boxes(*p):
+            with open(os.path.join(ROOT, *p), encoding="utf-8") as f:
+                return re.findall(r"```text\n(.*?)\n```", f.read(), re.S)
+        page = boxes("PROMPTS.md")
+        steps = [b for n in sorted(os.listdir(os.path.join(ROOT, "prompts"))) if n[0].isdigit() for b in boxes("prompts", n)]
+        self.assertEqual(page[2:], steps)
+        self.assertEqual(page[:2], boxes("README.md")[:2])
 
     def test_only_one_gap_to_fill(self):
         hit = []

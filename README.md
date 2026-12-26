@@ -4,35 +4,48 @@ A free Claude Code skill and a small Blender engine to make **3D animations with
 a drone-like camera follows him in one take. You describe it in plain words; Claude writes the story, the character, the movement and the
 camera as code, and free Blender turns it into video on your own computer.
 
-**Paste this into Claude Code, inside an empty folder:**
+## Install
 
+**Mac only for now.** Linux is not tested, and Windows does not work yet.
+
+**Paste this into Claude Code**, inside an empty folder:
+
+```text
+Install the free animation engine from github.com/codetoshorts/animation-engine-3d: clone it into ./animation-engine-3d, run ./animation-engine-3d/install.sh, run python3 animation-engine-3d/doctor.py, fix what you can, then tell me when /animation-engine-3d is ready.
 ```
-Install the free animation engine from https://github.com/codetoshorts/animation-engine-3d: clone it into ./animation-engine-3d, run ./animation-engine-3d/install.sh, run python3 animation-engine-3d/doctor.py, fix what you can and explain to me how to install Blender or ffmpeg if they are missing, then tell me when /animation-engine-3d is ready.
+
+**Is Blender or ffmpeg missing?** Both are free. Paste this too:
+
+```text
+Help me install Blender and ffmpeg on this Mac, step by step. Tell me exactly what to click or paste, one step at a time, and wait for me. When both are ready, run python3 animation-engine-3d/doctor.py again and tell me if anything is missing.
 ```
 
-**Blender and ffmpeg are not part of that line.** They are free, but they are normal programs that you install yourself, once (next section).
-The line installs the engine, its Python packages and the skill, and `doctor.py` tells you if Blender or ffmpeg are missing.
+When it says it is ready, go to the next section. If `/animation-engine-3d` doesn't appear, close Claude Code and open it again in the same folder.
 
-Then type `/animation-engine-3d` and give it one idea.
+## Make your video
+
+**[All the prompts, in order, in one page: PROMPTS.md](PROMPTS.md)**. Start at step 1.
 
 > **Two different engines.** This one is for full 3D characters. For flat drawn characters in a 3D world, the way the first tutorial does it, use
 > [animation-engine](https://github.com/codetoshorts/animation-engine), with the command `/animation-engine`. Folders and commands have different
 > names, so you can install both.
 
-## Install Blender and ffmpeg (once)
+## Install Blender and ffmpeg by hand
 
 | | Blender 5.x (tested on 5.3) | ffmpeg |
 |---|---|---|
-| macOS | download it from [blender.org/download](https://www.blender.org/download/), open the file and drag Blender to Applications. With [Homebrew](https://brew.sh): `brew install --cask blender` | `brew install ffmpeg` |
+| macOS | download it from [blender.org/download](https://www.blender.org/download/), open the file and drag Blender to Applications. With [Homebrew](https://brew.sh): `brew install --cask blender` | install [Homebrew](https://brew.sh) first (paste its one line into the Terminal app), then `brew install ffmpeg` |
 | Linux (engine not tested) | download from blender.org, or `sudo snap install blender --classic` | `sudo apt install ffmpeg` |
 
-There is no installer for Windows yet: `install.sh` is for macOS and Linux. If a program is installed somewhere unusual, tell the engine where:
+If a program is installed somewhere unusual, tell the engine where:
 `export BLENDER=/path/to/blender`, `export FFMPEG=/path/to/ffmpeg`. Then check everything with `python3 animation-engine-3d/doctor.py`.
 
 **Close Blender while the engine works.** It runs one heavy job at a time. If Blender is open (or another program is using ffmpeg) it says so,
 waits five minutes at most and stops without losing any frame. To wait longer: `AE_WAIT_SECONDS=1800`.
 
-## See it work in a minute
+## Try the example yourself (optional)
+
+Claude runs these commands for you. This is only for people who like the terminal.
 
 ```bash
 python3 animation-engine-3d/toon.py new my_shot          # copy of the example: a bean with a leaf on his head jumps between mushrooms
@@ -43,7 +56,7 @@ python3 animation-engine-3d/toon.py draft my_shot        # cheap video of the wh
 python3 animation-engine-3d/toon.py final my_shot        # full quality, stop and continue whenever you want
 ```
 
-Horizontal (1920x1080) or vertical (1080x1920): `"format"` in `shot.json`, or `--format vertical`. The next steps are in [GUIDE.md](GUIDE.md).
+Horizontal (1920x1080) or vertical (1080x1920): `"format"` in `shot.json`, or `--format vertical`. More detail in [GUIDE.md](GUIDE.md).
 
 ## What you need, and what costs money
 
@@ -66,7 +79,7 @@ A graphics card (or an Apple Silicon Mac) and 16 GB of memory are recommended. T
 
 ```
 SKILL.md        what Claude reads                    GUIDE.md   the same, for people
-toon.py         the only command you need            prompts/   the 8 prompts, in order
+toon.py         the only command you need            PROMPTS.md  the prompts, in order
 char3d/         3D characters, movement, camera, mouth, checks, render
 examples/mushroom-hop   a complete 5 second shot
 scripts/        voice (ElevenLabs or your recording), placing the lines, sound mix, captions

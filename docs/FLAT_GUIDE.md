@@ -14,7 +14,7 @@ When it says *Ready*, type `/animation-engine-3d`.
 
 ## 2. Story with Claude
 
-Start from **one verified fact** (with a source you checked). Prompt: [`prompts/flat/1_story.md`](../prompts/flat/1_story.md).
+Start from **one verified fact** (with a source you checked). Prompt: [`docs/flat_prompts/1_story.md`](flat_prompts/1_story.md).
 "Stop at the storyboard": read the story before a single frame gets built.
 
 The seven-part structure (from the transcripts of fifteen viral 3D shorts):
@@ -32,7 +32,7 @@ Output: `STORY.md` and `script.txt` with one line per shot, written `N | text`.
 ## 3. Voice first
 
 Record the voice before animating anything. If you animate first, every change in word order means re-rendering.
-Prompt: [`prompts/flat/2_voice.md`](../prompts/flat/2_voice.md).
+Prompt: [`docs/flat_prompts/2_voice.md`](flat_prompts/2_voice.md).
 
 1. Pick a voice in the ElevenLabs voice library and put its id in `voice.json` (copy `examples/chairlift/voice.json`).
    `speed` goes from 0.7 to 1.2 (1.2 is the API maximum). Some models accept a performance tag in brackets at the
@@ -50,7 +50,7 @@ The same agent plans the shots, writes the Blender code and reviews the frames.
 
 - Write `shots.json`: every shot's first and end frame (`a`, `b`), set, look, action and words. Cuts land on words:
   `python3 $AE/engine/shots.py .` prints every word with its frame.
-- Prompt [`prompts/flat/3_hardest_shot.md`](../prompts/flat/3_hardest_shot.md): the hardest shot gets a camera brief with three
+- Prompt [`docs/flat_prompts/3_hardest_shot.md`](flat_prompts/3_hardest_shot.md): the hardest shot gets a camera brief with three
   things — **where we start, what we follow, where we must be on each word** — then only that shot is built as a test.
 - Test: `python3 $AE/engine/render.py . --preview --shots 3` (432×768, 12 samples).
 
@@ -73,12 +73,12 @@ one frame every ten with the frame number on each:
 
 `python3 $AE/engine/review.py sheet renders/preview/frames review/contact.jpg --every 10`
 
-Prompt [`prompts/flat/4_review_1fps.md`](../prompts/flat/4_review_1fps.md): ask where the image stops following the narration.
+Prompt [`docs/flat_prompts/4_review_1fps.md`](flat_prompts/4_review_1fps.md): ask where the image stops following the narration.
 Usual fix: keep the timing, move the camera (or the subject) further per frame.
 
 ## 7. Measure, don't ask for "better"
 
-"It doesn't look right" can't be fixed. A number can. Prompt [`prompts/flat/5_measure.md`](../prompts/flat/5_measure.md).
+"It doesn't look right" can't be fixed. A number can. Prompt [`docs/flat_prompts/5_measure.md`](flat_prompts/5_measure.md).
 
 - `python3 $AE/engine/measure.py head cards/hero.png` → head width, height (vertical line through the centre), ratio.
 - `python3 $AE/engine/measure.py rim frame.png --box x0,y0,x1,y1` → rim brightness vs cheek, in %.
