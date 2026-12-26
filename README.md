@@ -2,6 +2,8 @@
 
 **Make 3D cartoon videos by copying and pasting prompts into Claude Code.** Free skill. No coding and no 3D knowledge needed.
 
+![Example made with this engine: the character jumps from one mushroom to another](docs/example.gif)
+
 ## Start in 2 steps
 
 **1. Install.** Open [Claude Code](https://claude.com/claude-code) in an empty folder and paste this. It installs everything, Blender too:
@@ -13,9 +15,14 @@ Install the free animation engine from github.com/codetoshorts/animation-engine-
 **2. Make your video.** Open **[PROMPTS.md](PROMPTS.md)** and copy the prompts one by one. Claude does the rest.
 
 All of it is free, except Claude Code: it needs a paid Claude plan or API credits.
-Tested on a Mac. Windows is new and not tested yet: paste the same box.
+Works on Mac (Apple chip) and Windows.
 
 Something went wrong? Copy the message into Claude Code and ask it to fix it. Common ones are in the [guide](GUIDE.md#if-something-fails).
+
+## How it works
+
+You write in plain words. Claude writes the story, the character, the movement and the camera as code. Blender, on your computer, turns that code into video.
+You look at each step and say what you want to change.
 
 ## More information
 
@@ -35,7 +42,7 @@ Something went wrong? Copy the message into Claude Code and ask it to fix it. Co
 | [Claude Code](https://claude.com/claude-code) | **needs a paid Claude plan or API credit** | check the current price on its page |
 | Sounds and music | depends on you | none included. Use your own recordings or files whose licence lets you |
 
-A graphics card (or an Apple Silicon Mac) and 16 GB of memory are recommended. Tested on one Mac with Apple Silicon and 24 GB; Linux not tested yet.
+A graphics card (or an Apple Silicon Mac) and 16 GB of memory are recommended. Tested by hand on one Mac with Apple Silicon and 24 GB. On Windows, an automatic test installs everything and makes a short video with sound, on a computer without a graphics card.
 
 </details>
 

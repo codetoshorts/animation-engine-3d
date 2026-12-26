@@ -1,6 +1,8 @@
 # All the prompts, in order
 
-Copy a box, paste it into Claude Code, press Enter. When it finishes, copy the next one. That's all.
+With these prompts you make an animation like the one in the video: a human cannonball in a circus.
+
+**How:** copy a box, paste it into Claude Code, press Enter. When it finishes, copy the next one. That's all.
 
 Every prompt you see on screen in the video is here, word for word.
 
@@ -14,11 +16,11 @@ Install the free animation engine from github.com/codetoshorts/animation-engine-
 
 The download can take a few minutes. All of it is free, except Claude Code: it needs a paid Claude plan or API credits.
 
-Tested on a Mac. Windows is new and not tested yet: paste the same box. If `/animation-engine-3d` doesn't appear, close Claude Code and open it again in the same folder.
+Works on Mac (Apple chip) and Windows. If `/animation-engine-3d` doesn't appear, close Claude Code and open it again in the same folder.
 
 ## 1 · Story
 
-Paste it as it is, or change the three lines in the middle to your own idea.
+Claude writes the story of the human cannonball from the video. Want your own? Change the three lines in the middle.
 
 ```text
 /animation-engine-3d Write a short 3D animation, vertical, about 10 seconds.
@@ -65,6 +67,8 @@ You get: a table with the story. Want a change? Just say it. Happy with it? Past
 
 ## 2 · Character
 
+Claude builds your character in 3D and shows him from every side.
+
 ```text
 Design the hero of my story as an original toy character. First tell me in five lines: his silhouette (what makes him recognisable as a black shape), two or three colors and why they stand out from the set, his face, his hands, and what swings when he moves.
 Then build him and show me one sheet with every side and every face. Tell me what is wrong before you tell me what is right: eyes too small? hands lost against the body? face unreadable from the side?
@@ -74,6 +78,8 @@ Fix it, make the sheet again and stop.
 You get: a picture of your character from every side. Stay here until you like him.
 
 ## 3 · Movement
+
+The character moves, with simple shapes. It is fast, so change here what you don't like.
 
 ```text
 Plain shapes first, just to test the movement and the camera. Default light, no detail.
@@ -85,6 +91,8 @@ Run the check until it passes, make a still of each big moment, look at them, an
 You get: stills of each big moment.
 
 ## 4 · Hardest shot and camera
+
+The camera follows him like a drone, and you get the first test video.
 
 ```text
 Pick the hardest shot of the story. Write its camera brief before the code: START, FOLLOW, ON EACH BEAT.
@@ -118,6 +126,8 @@ Show me how many credits my lines cost and how many I have left. Don't generate 
 
 ## 6 · Sound (and mouth, if he talks)
 
+Two boxes: first Claude tells you which sounds to look for, then it puts each one on its exact moment.
+
 **Which sounds you need**
 
 ```text
@@ -138,7 +148,7 @@ You get: the test video with sound.
 
 ## 7 · Place and light
 
-Change the first line to your place: a beach, a city, outer space, or your messy bedroom.
+The circus. Change the first line if you want another place: a beach, a city, outer space, or your messy bedroom.
 
 ```text
 The place is a circus. Build it in code.
@@ -151,6 +161,8 @@ Make one picture in final quality at the hardest moment and show it to me. Then 
 You get: one finished picture. The first one takes a few minutes while Blender prepares the graphics card.
 
 ## 8 · Review, fix and final video
+
+Three boxes: Claude looks for mistakes, fixes them, and makes the final video.
 
 **Review**
 
@@ -174,7 +186,7 @@ Fix everything on that list in the cheap test video, then show me the sheet agai
 Render the whole video in final quality, with the sound. If it stops, continue where it was. When it's done, open the video, check it, and tell me where the MP4 is.
 ```
 
-You get: your video, in the `out` folder of your shot.
+You get: your video, in the `out` folder of your shot. It won't be identical to mine: Claude builds a new one every time.
 
 Coming back later in a new chat? Open the same folder and type `/animation-engine-3d Continue my last video.`
 
