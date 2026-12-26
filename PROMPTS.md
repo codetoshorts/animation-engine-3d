@@ -190,4 +190,6 @@ You get: your video, in the `out` folder of your shot. It won't be identical to 
 
 Coming back later in a new chat? Open the same folder and type `/animation-engine-3d Continue my last video.`
 
+Want to know why each step is there, and the seven-part story from the video? Read the [guide](GUIDE.md). You don't need it to make your video.
+
 Something went wrong? Copy the message into Claude Code and ask it to fix it. Common ones: [If something fails](GUIDE.md#if-something-fails).
