@@ -1,39 +1,32 @@
 # All the prompts, in order
 
-Copy a box, paste it into Claude Code, press Enter. Wait until it finishes, look at what it made, and go to the next one.
-The words you see on screen in the video are in these prompts, exactly the same.
+Copy a box, paste it into Claude Code, press Enter. When it finishes, copy the next one. That's all.
 
-Stay in the same chat for all the steps. Coming back later in a new chat? Open the same folder and type `/animation-engine-3d Continue my last video.`
-
-**Tested on a Mac.** Windows is new and not tested yet: paste the same box, and Claude will use the Windows installer. Claude Code needs a paid Claude plan or API credits.
+Every prompt you see on screen in the video is here, word for word.
 
 ## 0 · Install (once)
 
-Make an empty folder, open [Claude Code](https://claude.com/claude-code) in it, and paste this:
+You need [Claude Code](https://claude.com/claude-code) (paid Claude plan or API credits) and [Blender](https://www.blender.org/download/) (free).
+Open Claude Code in an empty folder and paste this:
 
 ```text
 Install the free animation engine from github.com/codetoshorts/animation-engine-3d: clone it into ./animation-engine-3d, run ./animation-engine-3d/install.sh, run python3 animation-engine-3d/doctor.py, fix what you can, then tell me when /animation-engine-3d is ready.
 ```
 
-Is Blender missing? It is free. Paste this:
+<details>
+<summary>Need help installing Blender?</summary>
 
 ```text
 Help me install Blender on this computer, step by step. Tell me exactly what to click or paste, one step at a time, and wait for me. When it is ready, run animation-engine-3d/doctor.py again and tell me if anything is missing.
 ```
 
-If `/animation-engine-3d` doesn't appear, close Claude Code and open it again in the same folder.
+</details>
 
-**See it work first (optional).** One box, no ideas needed:
-
-```text
-/animation-engine-3d Make the example that comes with the engine, silent, in the cheap version, and open the video when it's done.
-```
+Tested on a Mac. Windows is new and not tested yet: paste the same box. If `/animation-engine-3d` doesn't appear, close Claude Code and open it again in the same folder.
 
 ## 1 · Story
 
-The video uses the first one: nobody talks. Paste it as it is, or change the three lines in the middle to your own idea.
-
-**Nobody talks (the one in the video)**
+Paste it as it is, or change the three lines in the middle to your own idea.
 
 ```text
 /animation-engine-3d Write a short 3D animation, vertical, about 10 seconds.
@@ -53,7 +46,8 @@ Then show me a table with one row per moment: the second, what we see him do, hi
 Stop there and wait for my yes.
 ```
 
-**He talks**
+<details>
+<summary>Do you want him to talk? Use this one instead</summary>
 
 ```text
 /animation-engine-3d Write a short 3D animation, vertical, about 10 seconds.
@@ -72,6 +66,8 @@ Before writing, check the fact and tell me where you read it. If you can't check
 Then show me a table with one row per moment: the second, what we see him do, his face, where the camera is, the joke, and the line he says.
 Stop there and wait for my yes.
 ```
+
+</details>
 
 You get: a table with the story. Want a change? Just say it. Happy with it? Paste step 2.
 
@@ -109,6 +105,9 @@ You get: a quick test video. Everything after this step is slower, so get the ca
 
 ## 5 · Voice (skip it if nobody talks)
 
+<details>
+<summary>He talks: open this</summary>
+
 **Free, with your own voice. First read your lines aloud into Voice Memos, drag the recording into your folder, and call it my_voice.m4a**
 
 ```text
@@ -123,7 +122,7 @@ I want to use ElevenLabs. Help me set it up step by step: create the .env file w
 Show me how many credits my lines cost and how many I have left. Don't generate anything until I say yes. Then put each line where the action needs it.
 ```
 
-You get: the voice, placed on the action.
+</details>
 
 ## 6 · Sound (and mouth, if he talks)
 
@@ -185,4 +184,6 @@ Render the whole video in final quality, with the sound. If it stops, continue w
 
 You get: your video, in the `out` folder of your shot.
 
-Something went wrong? Look at [If something fails](GUIDE.md#if-something-fails).
+Coming back later in a new chat? Open the same folder and type `/animation-engine-3d Continue my last video.`
+
+Something went wrong? Copy the message into Claude Code and ask it to fix it. Common ones: [If something fails](GUIDE.md#if-something-fails).
