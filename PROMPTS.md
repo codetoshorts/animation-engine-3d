@@ -96,14 +96,7 @@ You get: a quick test video. Everything after this step is slower, so get the ca
 <details>
 <summary>He talks: open this</summary>
 
-**Free, with your own voice. First read your lines aloud into Voice Memos, drag the recording into your folder, and call it my_voice.m4a**
-
-```text
-I recorded the lines of my story. The file is my_voice.m4a, in this folder.
-If the free word timing (faster-whisper) is missing, install it. Get the time of every word, put each line where the action needs it, run the check and tell me what moved.
-```
-
-**With ElevenLabs (uses the credits of your ElevenLabs plan)**
+Claude makes the voice with ElevenLabs. It uses the credits of your ElevenLabs plan, and Claude asks you first.
 
 ```text
 I want to use ElevenLabs. Help me set it up step by step: create the .env file where my API key goes and tell me how to paste the key there myself, never in this chat. Then ask me for the ID of the voice I want.

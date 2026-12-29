@@ -18,7 +18,7 @@ shots with cards, follow `ENGINE/docs/FLAT_CARDS.md` instead.
 3. **Check before you render.** `toon.py check` takes a second and needs no Blender. Never render a shot that fails it.
 4. **Look at every picture you make** (open the contact sheet) and say what is wrong before you say what is right.
 5. **Nothing that costs money or credits without a clear yes in the chat.** `voice.py` without `--yes` only shows the price in credits.
-   Offer the free way first (the user's own recording). One take at a time.
+   One take at a time.
 6. **Never print, log or save a key.** It lives in `ELEVENLABS_API_KEY` or `.env`.
 7. **One Blender at a time.** toon.py and doctor.py already queue; do not start Blender by hand while they work. If a command prints
    `WAITING: Blender is open`, tell the user at once to save and close it. It gives up after 5 minutes (`AE_WAIT_SECONDS`) with
@@ -87,9 +87,10 @@ Flying past the lens: pass him close beside the camera with his whole head in th
 story needs him to leave the picture, that FAIL, in those seconds, is the only one allowed: tell the user and add `--anyway`.
 
 ### 5. Voice (not in a silent story)
-Free: the user records a phone memo → `scripts/voice_local.py SHOT memo.m4a`. With credits: `scripts/voice.py SHOT` shows characters
+With ElevenLabs: `scripts/voice.py SHOT` shows characters
 and credits and stops; after the yes, `--yes`, then `scripts/voice_post.py SHOT`. The action needs silences back:
 `scripts/place_lines.py SHOT --at 0.3,2.1,3.65`. Then `check` again.
+Only if the user already has an audio file of the lines: `scripts/voice_local.py SHOT FILE`.
 
 ### 6. Mouth and sound
 The mouth follows the words by itself (`char3d/lips.py`, from spelling). The expression of the pose shows through it, and closed-lip

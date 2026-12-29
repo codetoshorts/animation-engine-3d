@@ -37,8 +37,7 @@ You look at each step and say what you want to change.
 | numpy, Pillow, scipy, requests | free | install.sh puts them in a private folder |
 | Rendering | free | your own computer; no cloud |
 | No voice: a silent story | free | the pictures and your sounds tell it (`new --silent`) |
-| Voice, way 1: record yourself | free | faster-whisper finds the time of each word on your computer. Add it once with `./animation-engine-3d/install.sh --whisper` (its speech model, about 480 MB, downloads the first time) |
-| Voice, way 2: ElevenLabs | **credits of your ElevenLabs plan** | optional. The script shows the credits and stops until you say yes |
+| Voice: ElevenLabs | **credits of your ElevenLabs plan** | optional. The script shows the credits and stops until you say yes |
 | [Claude Code](https://claude.com/claude-code) | **needs a paid Claude plan or API credit** | check the current price on its page |
 | Sounds and music | depends on you | none included. Use your own recordings or files whose licence lets you |
 
