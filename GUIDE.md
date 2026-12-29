@@ -3,7 +3,7 @@
 You don't have to learn any command: Claude runs them for you. In each step, copy the prompt, paste it into Claude Code, and look at the result.
 All the prompts are in one page: **[PROMPTS.md](PROMPTS.md)**. This guide explains why each step is there.
 
-**0. Install.** Once. [Copy the install prompt](PROMPTS.md#0--install-once).
+**0. Install.** Once. [Copy the install prompt](README.md#start-in-2-steps).
 
 **1. Story.** ([prompt](PROMPTS.md#1--story)) One character, one place, one action. If there is a fact, check it before writing. Hook in the first
 second, a joke every 4-5 seconds, and an ending that links back to the beginning. Stop at the table: changing a row is free, changing a finished

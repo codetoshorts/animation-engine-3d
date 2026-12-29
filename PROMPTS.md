@@ -1,22 +1,10 @@
-# All the prompts, in order
+# The prompts from the video
 
-With these prompts you make an animation like the one in the video: a human cannonball in a circus.
+In order, to make an animation like the one in the video: a human cannonball in a circus. The video shows how each one starts; here you have them complete.
 
-**How:** copy a box, paste it into Claude Code, press Enter. When it finishes, copy the next one. That's all.
+Copy a box, paste it into Claude Code, and look at the result before you go to the next one.
 
-Every prompt you see on screen in the video is here, word for word.
-
-## 0 · Install (once)
-
-Open [Claude Code](https://claude.com/claude-code) in an empty folder and paste this. It installs everything, Blender too:
-
-```text
-Install the free animation engine from github.com/codetoshorts/animation-engine-3d: clone it into ./animation-engine-3d, run ./animation-engine-3d/install.sh, run python3 animation-engine-3d/doctor.py, fix what you can, then tell me when /animation-engine-3d is ready.
-```
-
-The video says you install Blender and ffmpeg yourself: not any more, this box does it. The download can take a few minutes. All of it is free, except Claude Code: it needs a paid Claude plan or API credits.
-
-Works on Mac (Apple chip) and Windows. If `/animation-engine-3d` doesn't appear, close Claude Code and open it again in the same folder.
+Not installed yet? [Start here](README.md#start-in-2-steps).
 
 ## 1 · Story
 
