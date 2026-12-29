@@ -90,7 +90,7 @@ story needs him to leave the picture, that FAIL, in those seconds, is the only o
 With ElevenLabs: `scripts/voice.py SHOT` shows characters
 and credits and stops; after the yes, `--yes`, then `scripts/voice_post.py SHOT`. The action needs silences back:
 `scripts/place_lines.py SHOT --at 0.3,2.1,3.65`. Then `check` again.
-Only if the user already has an audio file of the lines: `scripts/voice_local.py SHOT FILE`.
+Without a key: the user connects ElevenLabs to Claude (official MCP server, https://api.elevenlabs.io/v1/mcp); make one take there after a yes to the credits, download it, then `scripts/voice_local.py SHOT FILE`.
 
 ### 6. Mouth and sound
 The mouth follows the words by itself (`char3d/lips.py`, from spelling). The expression of the pose shows through it, and closed-lip

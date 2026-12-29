@@ -24,7 +24,7 @@ video is not. For longer stories, use these seven parts:
 **4. Hardest shot and camera.** ([prompt](PROMPTS.md#4--hardest-shot-and-camera)) Do the hardest shot first: where we start, what we follow, where we need to
 be on each beat. Watch the test video several times. Everything after this step is slower.
 
-**5. Voice.** ([prompt](PROMPTS.md#5--voice-skip-it-if-nobody-talks)) Skip it if nobody talks. Your own voice is free. ElevenLabs uses the credits of your plan.
+**5. Voice.** ([prompt](PROMPTS.md#5--voice-skip-it-if-nobody-talks)) Skip it if nobody talks. Claude makes it with ElevenLabs, with the credits of your plan.
 
 **6. Sound.** ([prompt](PROMPTS.md#6--sound-and-mouth-if-he-talks)) Every sound goes on the exact frame of its hit. If we don't see it, we don't hear it.
 
